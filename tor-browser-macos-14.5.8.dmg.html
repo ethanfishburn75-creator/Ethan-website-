@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ethan — Motorcycle Enthusiast</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0d;
+    --panel:#0f1113;
+    --muted:#9aa0a6;
+    --accent:#ff3b3b;
+    --glass: rgba(255,255,255,0.03);
+    --maxw:1100px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:linear-gradient(180deg,#050506 0%, #0b0b0d 100%);color:#e6eef6;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:36px;}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{
+    width:54px;height:54px;border-radius:10px;background:linear-gradient(135deg,#111315, #1b1c1f);
+    display:grid;place-items:center;font-weight:900;color:var(--accent);font-size:20px;box-shadow:0 6px 18px rgba(0,0,0,0.6), inset 0 -2px 8px rgba(255,255,255,0.02);
+  }
+  nav{display:flex;gap:12px;align-items:center}
+  nav a{padding:8px 12px;border-radius:8px;font-weight:600;color:var(--muted);transition:all .18s ease}
+  nav a:hover{color:#fff;background:rgba(255,255,255,0.03)}
+
+  /* HERO */
+  .hero{min-height:70vh;display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:40px 0;}
+  .intro h1{font-size:46px;margin:0 0 8px;line-height:1;letter-spacing:-1px}
+  .tag{color:var(--muted);margin-bottom:18px;font-weight:600}
+  .cta{display:flex;gap:12px;align-items:center}
+  .btn{background:linear-gradient(90deg,var(--accent),#ff6d6d);padding:12px 16px;border-radius:10px;color:#0b0b0d;font-weight:800;box-shadow:0 6px 24px rgba(255,59,59,0.12);border:none;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--muted);box-shadow:none;border:1px solid rgba(255,255,255,0.04)}
+
+  /* hero gallery */
+  .hero-shot{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:12px;display:grid;gap:10px;align-items:center}
+  .hero-shot img{width:100%;height:calc(100% - 90px);object-fit:cover;border-radius:8px;display:block;aspect-ratio:3/4}
+  .mini-row{display:flex;gap:8px}
+  .mini-row img{width:100%;height:90px;object-fit:cover;border-radius:8px;flex:1}
+
+  /* about + gallery */
+  section{padding:60px 0;border-top:1px solid rgba(255,255,255,0.02)}
+  .about{display:flex;gap:28px;align-items:center}
+  .about .text{flex:1}
+  .about .text p{color:var(--muted);line-height:1.6;margin-top:8px}
+
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+  .gallery img{width:100%;height:230px;object-fit:cover;border-radius:10px;transition:transform .45s ease, filter .35s ease;filter:grayscale(.06) contrast(.9)}
+  .gallery img:hover{transform:translateY(-8px) scale(1.02);filter:grayscale(0) contrast(1.05)}
+
+  /* Shop */
+  .shop{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .shop .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:22px;border-radius:12px;flex:1;min-width:260px;max-width:560px}
+  .coming{font-size:12px;color:var(--muted);letter-spacing:2px;font-weight:700;text-transform:uppercase}
+  .brand-name{font-weight:900;font-size:28px;margin:8px 0}
+  .subscribe{display:flex;gap:8px;margin-top:12px}
+  .subscribe input{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff}
+  .subscribe button{padding:10px 14px;border-radius:10px;background:var(--accent);border:none;color:#090909;font-weight:800;cursor:pointer}
+
+  /* Footer */
+  footer{padding:28px 0;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+
+  /* responsive */
+  @media (max-width:990px){
+    .hero{grid-template-columns:1fr;min-height:60vh}
+    .gallery{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:600px){
+    .gallery img{height:160px}
+    .mini-row img{height:72px}
+    header{padding-bottom:12px}
+    .intro h1{font-size:32px}
+    .hero-shot img{height:340px}
+  }
+
+  /* small animation helpers */
+  .reveal{opacity:0;transform:translateY(18px);transition:all .9s cubic-bezier(.2,.9,.25,1)}
+  .reveal.show{opacity:1;transform:none}
+  .glow{box-shadow:0 8px 40px rgba(255,59,59,0.08);border:1px solid rgba(255,255,255,0.02)}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">CM</div>
+        <div>
+          <div style="font-weight:700">Ethan</div>
+          <div style="font-size:12px;color:var(--muted)">Motorcycle Enthusiast • Corrupt Media</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#shop">Corrupt Media</a>
+        <a href="https://www.tiktok.com/@3omeone_r7?_t=ZP-90m4aLKvACt&_r=1" target="_blank" rel="noreferrer" class="btn" style="padding:9px 12px">TikTok</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="intro">
+        <div class="intro">
+          <h1 class="reveal">Hey — I’m Ethan.</h1>
+          <div class="tag reveal">Motorcycle enthusiast · Content creator · Social media influencer · Merch designer</div>
+          <p class="reveal" style="color:var(--muted);max-width:70%;">22-year-old sport bike lover from Ohio. I make content, ride fast, and design merch under <strong>Corrupt Media</strong>. Follow the ride — big things coming.</p>
+          <div class="cta reveal" style="margin-top:18px">
+            <a class="btn" href="#gallery">View Gallery</a>
+            <button class="btn ghost" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop</button>
+          </div>
+        </div>
+
+        <aside class="hero-shot glow reveal">
+          <img src="B5544F9A-9042-4509-8428-F2707167ACF2.jpeg" alt="Ethan's bike"/>
+          <div class="mini-row">
+            <img src="E640BA70-EA65-4EE6-98BC-4B05EB27C9A9.jpeg" alt="bike 2"/>
+            <img src="1BC85E52-A905-411E-AA52-D018C7757F80.jpeg" alt="bike 3"/>
+            <img src="B83FE92C-B276-46E2-9E6E-66DD8DC6D048.jpeg" alt="bike 4"/>
+          </div>
+        </aside>
+      </section>
+
+      <section id="about" class="reveal">
+        <div class="about wrap">
+          <div class="text">
+            <h2 style="margin:0">About</h2>
+            <p>Action. 22-year-old sport bike lover from Ohio. I ride, I create, and I design — my world is speed, visuals, and bold drops. I capture late-night rides, gritty city shots, and clean merch mockups. If you're here for high-octane photos and the first drop from Corrupt Media, welcome.</p>
+            <p style="margin-top:8px;color:var(--muted)">Want collabs or bookings? Hit the TikTok link or use the contact below.</p>
+          </div>
+          <div style="min-width:320px;max-width:460px;">
+            <div style="border-radius:12px;overflow:hidden" class="glow">
+              <img src="52EE5D53-6C6E-46E5-9D8A-1385BAA6C8E9.jpeg" alt="bike portrait" style="width:100%;height:320px;object-fit:cover;display:block"/>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery" class="wrap reveal">
+        <h2>Gallery</h2>
+        <div class="gallery" style="margin-top:12px">
+          <img src="B83FE92C-B276-46E2-9E6E-66DD8DC6D048.jpeg" alt="gallery 1"/>
+          <img src="1BC85E52-A905-411E-AA52-D018C7757F80.jpeg" alt="gallery 2"/>
+          <img src="E640BA70-EA65-4EE6-98BC-4B05EB27C9A9.jpeg" alt="gallery 3"/>
+          <img src="B5544F9A-9042-4509-8428-F2707167ACF2.jpeg" alt="gallery 4"/>
+          <img src="52EE5D53-6C6E-46E5-9D8A-1385BAA6C8E9.jpeg" alt="gallery 5"/>
+          <div style="background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:10px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+            <div style="font-weight:800;font-size:18px">Shot on late-night rides</div>
+            <div style="color:var(--muted);margin-top:8px">Dark tones, clean lines, raw energy.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="shop" class="wrap reveal">
+        <h2>Corrupt Media — Shop</h2>
+        <div class="shop" style="margin-top:14px">
+          <div class="card">
+            <div class="coming">coming soon</div>
+            <div class="brand-name">Corrupt Media</div>
+            <div style="color:var(--muted)">Merch line curated for riders and creators. Clean cuts, bold logo, and limited drops. Launching soon — sign up to get first access.</div>
+            <div class="subscribe" style="margin-top:16px;">
+              <input id="email" placeholder="you@domain.com" type="email" />
+              <button onclick="subscribe()">Get early access</button>
+            </div>
+            <small style="color:var(--muted);display:block;margin-top:8px">We won't spam — just launch updates.</small>
+          </div>
+
+          <div style="flex:1;min-width:260px;max-width:420px;">
+            <div style="border-radius:12px;overflow:hidden" class="glow">
+              <img src="B5544F9A-9042-4509-8428-F2707167ACF2.jpeg" alt="featured merch vibe" style="width:100%;height:320px;object-fit:cover;display:block;filter:grayscale(.07)"/>
+            </div>
+            <div style="margin-top:12px;color:var(--muted)">Brand identity mockups, hoodie textures, and sticker sets will appear here. Prefer black-on-black vibes with an abrasive accent — matching the page.</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Ethan · Corrupt Media</div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <a href="https://www.tiktok.com/@3omeone_r7?_t=ZP-90m4aLKvACt&_r=1" target="_blank" rel="noreferrer">TikTok</a>
+        <a href="#" onclick="alert('Drop me a DM on TikTok — best way to reach me')">Contact</a>
+      </div>
+    </footer>
+  </div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Reveal on scroll
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) e.target.classList.add('show');
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+  function subscribe(){
+    const email = document.getElementById('email').value;
+    if(!email || !email.includes('@')){
+      alert('Enter a valid email to get early access.');
+      return;
+    }
+    // mock subscribe behaviour
+    alert('Thanks — you\\'re on the list. I will DM you launch details on TikTok.');
+    document.getElementById('email').value='';
+  }
+
+  // Smooth nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const href = a.getAttribute('href');
+      document.querySelector(href).scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+</script>
+</body>
+</html>
